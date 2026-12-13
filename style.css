@@ -1,0 +1,446 @@
+
+/* =================================
+   WORD SWITCH - MAIN DESIGN
+================================= */
+
+:root {
+  --background: #030a06;
+  --panel: #0b1710;
+  --panel-light: #102419;
+  --green: #39ff88;
+  --primary: #13a653;
+  --dark-green: #087b39;
+  --border: #176b3c;
+  --white: #ffffff;
+  --muted: #aaaaaa;
+  --danger: #ff5252;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* =================================
+   HEADER
+================================= */
+
+.app-header {
+  padding: 30px 15px;
+  border-bottom: 1px solid var(--border);
+  background: #020704;
+}
+
+.app-header h1 {
+  color: var(--green);
+  font-size: clamp(27px, 7vw, 38px);
+  letter-spacing: 3px;
+  text-shadow: 0 0 15px rgba(57, 255, 136, 0.35);
+}
+
+.app-header p {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+#connectionStatus {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  color: var(--green);
+  font-size: 11px;
+}
+
+/* =================================
+   MAIN LAYOUT
+================================= */
+
+main {
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 14px 40px;
+}
+
+.screen {
+  width: 100%;
+  margin: 25px auto;
+  padding: 28px 20px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  animation: appear 0.25s ease;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   HEADINGS AND TEXT
+================================= */
+
+h2 {
+  color: var(--green);
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+h3 {
+  color: var(--green);
+  font-size: 17px;
+  margin: 22px 0 12px;
+}
+
+p {
+  line-height: 1.6;
+  color: #dddddd;
+}
+
+.screen > p {
+  margin-bottom: 18px;
+}
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+  display: block;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px;
+  margin: 13px 0;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--primary);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:active {
+  background: var(--dark-green);
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  button:hover {
+    background: var(--dark-green);
+    box-shadow: 0 0 12px rgba(57, 255, 136, 0.2);
+  }
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+input {
+  display: block;
+  width: 100%;
+  min-height: 55px;
+  margin: 12px 0;
+  padding: 15px;
+  border: 1px solid var(--green);
+  border-radius: 11px;
+  outline: none;
+  background: #020603;
+  color: var(--white);
+  font-size: 17px;
+  text-align: center;
+}
+
+input::placeholder {
+  color: #888888;
+}
+
+input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 12px rgba(57, 255, 136, 0.2);
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  margin: 12px 0;
+}
+
+/* =================================
+   GAME SCREEN
+================================= */
+
+#currentWord {
+  margin: 25px 0;
+  color: var(--green);
+  font-size: clamp(40px, 12vw, 60px);
+  letter-spacing: 7px;
+  text-shadow: 0 0 18px rgba(57, 255, 136, 0.25);
+}
+
+#turnMessage {
+  color: var(--green);
+  font-weight: bold;
+  margin: 15px 0;
+}
+
+#gameMessage {
+  min-height: 25px;
+  margin: 15px 0;
+  color: var(--green);
+}
+
+.player-information {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.player-information p {
+  flex: 1;
+  padding: 12px 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-light);
+  font-size: 13px;
+}
+
+/* =================================
+   WORD HISTORY
+================================= */
+
+ul,
+ol {
+  margin: 15px 0;
+  padding-left: 25px;
+  text-align: left;
+}
+
+li {
+  padding: 10px;
+  color: #dddddd;
+  border-bottom: 1px solid #173d27;
+}
+
+#wordHistory {
+  list-style: decimal;
+}
+
+/* =================================
+   ROOM CREATION
+================================= */
+
+#createdRoomPanel {
+  margin-top: 20px;
+  padding: 18px;
+  border: 1px solid var(--green);
+  border-radius: 14px;
+  background: #07140c;
+}
+
+#displayRoomCode {
+  margin: 15px 0;
+  font-size: 32px;
+  letter-spacing: 5px;
+  overflow-wrap: anywhere;
+}
+
+#waitingMessage,
+#roomMessage {
+  margin: 15px 0;
+  color: var(--green);
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 25px 0;
+}
+
+/* =================================
+   CHALLENGE AND RESULTS
+================================= */
+
+#challengePanel,
+#resultPanel {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid var(--green);
+  border-radius: 15px;
+  background: #07140c;
+}
+
+#challengeMessage,
+#resultMessage {
+  margin: 15px 0;
+  color: #dddddd;
+}
+
+#resultTitle {
+  color: var(--green);
+}
+
+/* =================================
+   EMOJI REACTIONS
+================================= */
+
+#reactionPanel {
+  margin-top: 25px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--panel-light);
+}
+
+#reactionPanel .reactionButton {
+  display: inline-block;
+  width: 48px;
+  min-height: 45px;
+  margin: 5px 3px;
+  padding: 8px;
+  background: #152d1e;
+  border: 1px solid var(--border);
+  font-size: 22px;
+}
+
+#reactionPanel .reactionButton:active {
+  background: var(--primary);
+}
+
+#reactionMessage {
+  color: var(--green);
+  margin-top: 10px;
+}
+
+/* =================================
+   LEADERBOARD
+================================= */
+
+.score-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.score-summary p {
+  padding: 15px 8px;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.score-summary strong {
+  display: block;
+  color: var(--green);
+  font-size: 23px;
+  margin-top: 5px;
+}
+
+#leaderboardList li {
+  padding: 14px;
+  margin: 8px 0;
+  background: var(--panel-light);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+/* =================================
+   INSTRUCTIONS
+================================= */
+
+#instructionsScreen p {
+  text-align: left;
+  padding: 12px;
+  margin: 8px 0;
+  background: var(--panel-light);
+  border-radius: 8px;
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+footer {
+  padding: 25px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer p {
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+/* =================================
+   SMALL SCREEN SUPPORT
+================================= */
+
+@media (max-width: 380px) {
+  .screen {
+    padding: 22px 14px;
+  }
+
+  .app-header {
+    padding: 25px 10px;
+  }
+
+  button {
+    font-size: 14px;
+  }
+
+  .player-information p {
+    font-size: 11px;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
