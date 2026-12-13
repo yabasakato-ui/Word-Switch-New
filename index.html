@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WORD SWITCH</title>
+
+  <meta name="theme-color" content="#13a653">
+  <meta name="description" content="Change a letter. Create a word. Challenge your friends.">
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header class="app-header">
+  <h1>WORD SWITCH</h1>
+  <p>CHANGE A LETTER. CREATE A WORD.</p>
+  <p id="connectionStatus">Connecting to Firebase...</p>
+</header>
+
+<main>
+
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen">
+    <h2>WELCOME TO WORD SWITCH</h2>
+    <p>Challenge your vocabulary. Think strategically. Create words.</p>
+
+    <button id="offlineButton">OFFLINE PLAY</button>
+    <button id="onlineButton">ONLINE MULTIPLAYER</button>
+    <button id="profileButton">MY PROFILE</button>
+    <button id="leaderboardButton">LEADERBOARD</button>
+    <button id="instructionsButton">HOW TO PLAY</button>
+  </section>
+
+  <!-- ONLINE LOBBY -->
+  <section id="lobbyScreen" class="screen hidden">
+    <h2>ONLINE MULTIPLAYER</h2>
+    <p id="roomMessage">Create a room or join a friend's room.</p>
+
+    <div class="panel">
+      <h3>CREATE A ROOM</h3>
+      <input
+        id="createRoomCode"
+        type="text"
+        placeholder="Choose a room code"
+        maxlength="12"
+        autocomplete="off"
+      >
+      <button id="createRoomButton">CREATE GAME ROOM</button>
+    </div>
+
+    <div id="createdRoomPanel" class="panel hidden">
+      <h3>YOUR ROOM CODE</h3>
+      <h2 id="displayRoomCode">--------</h2>
+      <button id="copyRoomCodeButton">COPY ROOM CODE</button>
+      <p id="waitingMessage">Waiting for another player...</p>
+    </div>
+
+    <div class="panel">
+      <h3>JOIN A ROOM</h3>
+      <input
+        id="joinRoomCode"
+        type="text"
+        placeholder="Enter your friend's room code"
+        maxlength="12"
+        autocomplete="off"
+      >
+      <button id="joinRoomButton">JOIN GAME</button>
+    </div>
+
+    <button class="backButton">BACK</button>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="gameScreen" class="screen hidden">
+    <h2 id="gameModeTitle">WORD GAME</h2>
+
+    <div class="player-panel">
+      <p id="playerOneName">Player 1</p>
+      <p id="playerTwoName">Player 2</p>
+    </div>
+
+    <h3 id="turnMessage">Player 1's turn</h3>
+
+    <div class="word-display">
+      <h1 id="currentWord">FOOD</h1>
+    </div>
+
+    <input
+      id="wordInput"
+      type="text"
+      placeholder="Enter your new word"
+      autocomplete="off"
+    >
+
+    <button id="submitWordButton">SUBMIT WORD</button>
+
+    <p id="gameMessage">Change exactly one letter.</p>
+
+    <h3>WORD HISTORY</h3>
+    <ul id="wordHistory"></ul>
+
+    <button id="stuckButton">I AM STUCK</button>
+
+    <!-- CHALLENGE PANEL -->
+    <div id="challengePanel" class="panel hidden">
+      <h2>CHALLENGE!</h2>
+      <p id="challengeMessage"></p>
+
+      <input
+        id="proofWordInput"
+        type="text"
+        placeholder="Prove another valid word"
+        autocomplete="off"
+      >
+
+      <button id="proveWordButton">PROVE WORD</button>
+      <button id="cannotProveButton">CANNOT PROVE</button>
+    </div>
+
+    <!-- RESULT PANEL -->
+    <div id="resultPanel" class="panel hidden">
+      <h2 id="resultTitle">GAME OVER</h2>
+      <p id="resultMessage"></p>
+      <button id="returnHomeButton">RETURN HOME</button>
+    </div>
+
+    <!-- EMOJI REACTIONS -->
+    <div id="reactionPanel" class="panel">
+      <h3>QUICK REACTIONS</h3>
+
+      <button class="reactionButton" data-emoji="👍">👍</button>
+      <button class="reactionButton" data-emoji="😂">😂</button>
+      <button class="reactionButton" data-emoji="🔥">🔥</button>
+      <button class="reactionButton" data-emoji="👏">👏</button>
+      <button class="reactionButton" data-emoji="😎">😎</button>
+
+      <p id="reactionMessage"></p>
+    </div>
+
+    <button id="leaveGameButton">LEAVE GAME</button>
+  </section>
+
+  <!-- PROFILE SCREEN -->
+  <section id="profileScreen" class="screen hidden">
+    <h2>MY PROFILE</h2>
+
+    <label for="usernameInput">Choose your username</label>
+    <input
+      id="usernameInput"
+      type="text"
+      placeholder="Enter username"
+      maxlength="20"
+      autocomplete="off"
+    >
+
+    <p id="profileMessage"></p>
+    <button id="saveProfileButton">SAVE PROFILE</button>
+    <button class="backButton">BACK</button>
+  </section>
+
+  <!-- LEADERBOARD SCREEN -->
+  <section id="leaderboardScreen" class="screen hidden">
+    <h2>MY STATISTICS</h2>
+
+    <div class="score-summary">
+      <p>Wins: <strong id="winsCount">0</strong></p>
+      <p>Draws: <strong id="drawsCount">0</strong></p>
+      <p>Losses: <strong id="lossesCount">0</strong></p>
+      <p>Total points: <strong id="totalPoints">0</strong></p>
+    </div>
+
+    <h3>PLAYER LEADERBOARD</h3>
+    <ul id="leaderboardList">
+      <li>Global leaderboard will appear here.</li>
+    </ul>
+
+    <h3>MATCH HISTORY</h3>
+    <ul id="matchHistory"></ul>
+
+    <button class="backButton">BACK</button>
+  </section>
+
+  <!-- INSTRUCTIONS SCREEN -->
+  <section id="instructionsScreen" class="screen hidden">
+    <h2>HOW TO PLAY</h2>
+
+    <p>1. Begin with a meaningful English word.</p>
+    <p>2. Change exactly ONE letter to create another valid word.</p>
+    <p>3. Every new word must have the same number of letters.</p>
+    <p>4. You cannot repeat a word already used in the game.</p>
+    <p>5. If you are stuck, declare that you are stuck.</p>
+    <p>6. Your opponent must prove another valid word can be made.</p>
+    <p>7. If the opponent proves a valid word, they win.</p>
+    <p>8. If they cannot prove one, the game is a draw.</p>
+
+    <h3>POINTS</h3>
+    <p>Win: 3 points</p>
+    <p>Draw: 2 points</p>
+    <p>Loss: 1 point</p>
+
+    <button class="backButton">BACK</button>
+  </section>
+
+</main>
+
+<footer>
+  <p>WORD SWITCH © 2026</p>
+  <p>Think. Change. Win.</p>
+</footer>
+
+<script type="module" src="./script.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js")
+        .catch(error => console.error("Service worker:", error));
+    });
+  }
+</script>
+
+</body>
+</html>
